@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bar_black"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- Search Bar at the very top -->
+    <EditText
+        android:id="@+id/et_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bar_dark_grey"
+        android:hint="Search Items..."
+        android:textColorHint="@color/bar_light_grey"
+        android:textColor="@color/white"
+        android:padding="12dp"
+        android:layout_marginBottom="8dp"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:drawablePadding="8dp" />
+
+    <!-- View Mode and Department Dropdowns -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp"
+        android:background="@color/bar_dark_grey"
+        android:layout_marginBottom="8dp">
+
+        <Spinner
+            android:id="@+id/spinner_view_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/bar_amber"
+            android:padding="4dp" />
+
+        <TextView
+            android:id="@+id/tv_dept_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DEPT:"
+            android:textColor="@color/bar_amber"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="4dp" />
+
+        <Spinner
+            android:id="@+id/spinner_inventory_dept"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:backgroundTint="@color/bar_amber"
+            android:padding="4dp" />
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- Table Header -->
+            <LinearLayout
+                android:id="@+id/ll_table_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/bar_amber"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/header_name"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:text="Item Name"
+                    android:textColor="@color/black"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/header_price"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="Price"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/header_stock"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="Stock"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/header_purchasing"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="Purch."
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/header_sales"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="Sales"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/header_sale_value"
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="Sale Value"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/header_complementary"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="Comp."
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/header_remaining"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:text="Rem."
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/header_rem_value"
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="Rem. Value"
+                    android:textColor="@color/black"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <LinearLayout
+                    android:id="@+id/header_extra_columns"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_inventory"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>
